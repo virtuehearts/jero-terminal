@@ -233,6 +233,10 @@ signed block chain.
 
 ## The CETI family
 
+<img src="docs/artwork/ceti-family.webp" width="420" alt="Mya at the JERO-NODE CORE — one core reflected in every chamber">
+
+*Mya at the JERO-NODE CORE: one core, reflected in every chamber. The mirrors check each other.*
+
 Jero Terminal is one chamber of a larger house. The same regula_core
 identity and ledger run in [CETI plantlab](https://ceti.darknet.ca/plantlab/)
 — the greenhouse custodian simulation — whose source lives in
