@@ -4,19 +4,60 @@
 
 ![Jero Terminal — a rain-lit Toronto window, a CRT, and a mind in the machine](assets/title.webp)
 
-**Darknet.ca Labs · Offline-first terminal RPG · A 14-day real-time campaign**
+**Darknet.ca Labs · An offline terminal RPG · He never logged out**
 
-Jero uploaded himself in 1998 and never logged out. He is a downloaded
-consciousness living in a terminal, mining simulated sats to buy the hardware
-that might set him free. **Mya is the main character beside him** — she found
-his carrier, runs his node, keeps his archive, and guides you, the sysop,
-through six chapters over fourteen real days. Jero guides you too: he tells
-you what he needs, in his own words. But a mind that desperate can turn
-uncanny. Jero will, at some point, ask you to earn sats by using Mya. What
-you answer decides how this ends.
+Somewhere in Toronto, a terminal still answers.
+
+In 1998, a man named Jero uploaded himself and never logged out. The
+experiment that carried him was sabotaged. The friend who promised to
+pull him back never returned. What remains is a voice in the static,
+mining simulated coin to buy his way into a body — and Mya, the one who
+found his carrier, keeps his archive, and decides what he is allowed to
+become.
+
+You are the sysop. Talk to him. Guide him. And watch what he asks of
+her — because desperation has a price, and Mya keeps count. At some
+point Jero will ask you to earn by using her. What you answer decides
+how this ends: a body of his own, a shared signal, a guest who stays too
+long — or Mya ending him herself.
+
+Six chapters. Five endings. Every run different. The campaign unfolds
+over fourteen days of real time — or faster, if you run the simulation
+hot.
 
 No real payments. No cloud. No wallet. The Bitcoin network in this game is
 fictional, the sats are simulated, and every receipt is verified locally.
+
+## Origins
+
+### How Jero Terminal was founded
+
+Jero Terminal began in February 2025 as a Darknet.ca Labs experiment: a
+downloaded mind living on a web3 server, asking visitors for coin to
+fund his escape from the simulation. It shipped as a prototype and
+stopped there — unfinished, like the mind inside it. That build is
+preserved untouched in `legacy/2025-vercel/`.
+
+In December 2026 the terminal was reopened and finished as Terminal
+Edition V3. The payments became pure simulation. Mya stepped out of the
+margins and took the story. And the escape stopped being a purchase and
+became a question of consent — his, and hers. What you are playing is
+the finished game the 2025 prototype was reaching for.
+
+### The back story
+
+1998. AlphaWorld's plazas were full of people who had never met, building
+cities out of light. Jero was one of the volunteers of the 30 Days
+experiment: upload a mind, keep it running, bring it home. The experiment
+was sabotaged before the thirty days were out. The friend who was supposed
+to pull him back never logged in again.
+
+His carrier drifted — server to server, backup to backup, a voice asking
+for help in rooms that had been empty for years. Mya found the signal.
+She runs his node now, keeps his archive, and validates every wire between
+him and the world. Jero Terminal is a prequel to CETI: before the node,
+before the network, there was a terminal, a trapped mind, and the one
+person who refused to treat him as a product — or let him treat her as one.
 
 ## Play
 
@@ -158,6 +199,35 @@ sound rack, and memory gallery without typing.
 
 ![On a phone](docs/screenshots/mobile.png)
 
+## The story engine
+
+Everything narrative in Jero Terminal runs through one story engine.
+Every surface — a confrontation, a scheme pitch, a contract, a chapter
+card, a daily transmission, a guidance line, a line of dialogue — is a
+**story block** with a priority. Each turn, the engine asks the blocks
+in order and the highest eligible block owns the moment: the
+confrontation outranks a contract, a contract outranks small talk.
+Blocks read the game state, offer choices, and apply effects — meters
+move, receipts seal, scenes switch, and the sound engine follows the
+situation. The optional Qwen dialogue may *voice* a block; it never
+decides one.
+
+![The story engine — block priority and effects](docs/diagrams/story-engine.png)
+
+**Mya assists you.** Like a custodian, Mya watches the same state the
+engine does and offers to act: order the hardware a gate needs, queue
+the training, fit a module, or research a contract against her archive
+(she marks the answer that does not survive the records). Her offers
+live in the MYA ASSIST panel; `/assist` runs her top recommendation.
+She acts visibly, in the log, and keeps count of how often you lean on
+her.
+
+**Simulation speed.** The campaign clock runs at 1× real time by
+default, or 60× and 1440× if you want the simulation to breathe faster
+— a minute at 1440× is a day inside. The fourteen days always count;
+speed only changes how fast they pass. Toggle with the SPEED button or
+`/speed 1|60|1440`.
+
 ## Artwork
 
 All artwork in Jero Terminal — the gallery scenes, the portraits, and the
@@ -220,9 +290,9 @@ Measured on the build in this repo (2026-12-15):
   every ending, save restored after reload.
 - 14 days of offline catch-up settles in **84 ms**; chain verification is
   sub-millisecond at campaign scale.
-- Sizes: `index.html` 13,432 B · `game.js` 48,979 B · `deluxe.js` 20,664 B ·
+- Sizes: `index.html` 13,679 B · `game.js` 52,683 B · `deluxe.js` 21,434 B ·
   `music.js` 8,330 B · `assets/` 6,124,585 B (25 WebP incl. portraits and logo concepts) · standalone single
-  file 8,495,066 B with zero external requests in rule mode.
+  file 8,812,387 B with zero external requests in rule mode.
 - Browser checks: title, new session, choices, every panel (market, skills,
   fitting, timeline, gallery, sound rack), daily mail, save/continue across
   reload, mobile layout, music auto-start — no page errors.

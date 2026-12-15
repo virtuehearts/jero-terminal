@@ -82,3 +82,16 @@ cryptocurrency.
 Vercel/Express build with OpenAI chat and a Solana payment checker.
 Preserved under `legacy/2025-vercel/`. Not part of V3; do not deploy its
 payment code.
+## 3.1.0 — The custodian update
+
+- **Story engine:** every narrative surface is now a story block with a
+  priority (confrontation 100 → dialogue 10); one dispatcher routes
+  choices and typed input, so blocks can never fight over the moment.
+- **Mya assist:** Mya acts like a custodian — orders gate hardware,
+  queues training, fits modules, and researches contracts (marking the
+  answer her archive rejects). MYA ASSIST panel + `/assist`.
+- **Simulation speed:** 1× / 60× / 1440× campaign clock (SPEED button,
+  `/speed`). The fourteen days always count.
+- README: mysterious new description, Origins (founding + back story),
+  story engine diagram.
+
