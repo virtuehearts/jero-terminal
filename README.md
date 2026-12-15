@@ -172,7 +172,7 @@ Talk naturally, click a suggested reply, or type:
 /missions  /mission ID  /cancel  /verify  /timeline  /name NAME
 /skills  /train SKILL  /fitting  /fit MODULE  /unfit MODULE
 /clue  /decode  /sync  /compile  /assemble  /consent  /finish  /implant
-/assist  /speed 1|60|1440
+/assist  /speed 1|60|1440  /donate
 ```
 
 The toolbar opens the market, skill queue, fitting bay, campaign timeline,
@@ -300,9 +300,9 @@ Measured on the build in this repo (2026-12-15):
   every ending, save restored after reload.
 - 14 days of offline catch-up settles in **84 ms**; chain verification is
   sub-millisecond at campaign scale.
-- Sizes: `index.html` 13,679 B · `game.js` 59,605 B · `deluxe.js` 21,434 B ·
+- Sizes: `index.html` 13,719 B · `game.js` 59,947 B · `deluxe.js` 21,434 B ·
   `music.js` 8,330 B · `assets/` 6,120,752 B (25 WebP incl. portraits and logo concepts) · standalone single
-  file 8,819,309 B with zero external requests in rule mode.
+  file 8,819,691 B with zero external requests in rule mode.
 - Browser checks: title, new session, choices, every panel (market, skills,
   fitting, timeline, gallery, sound rack), daily mail, save/continue across
   reload, mobile layout, music auto-start — no page errors.
@@ -342,6 +342,15 @@ no real cryptocurrency. Do not deploy the legacy payment code.
 
 MIT — see [LICENSE](LICENSE). Copyright (c) 2026 John Kreklo (Darknet.ca
 Labs).
+
+## Support
+
+Jero Terminal is complete and free, and its sats are fictional. If the
+story moved you, real support keeps the lights on at Darknet.ca Labs:
+
+**BTC:** `bc1q9eujwgks3r8sx2tscd68m9wsh7af2wkgry2w4n`
+
+No perks, no unlocks — just a terminal kept warm. In game: `/donate`.
 
 ## Credits
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.2.1 — A real address
+
+- `/donate` and a DONATE button: the game's sats stay fictional, but
+  Darknet.ca Labs now lists a real BTC support address in game and in
+  the README (bc1q9eujwgks3r8sx2tscd68m9wsh7af2wkgry2w4n). No perks,
+  no unlocks.
+
 ## 3.2.0 — The archive grows
 
 - Six new contracts (day15–day20): clock slips, a message meant for one
