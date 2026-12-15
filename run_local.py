@@ -43,7 +43,7 @@ class Handler(SimpleHTTPRequestHandler):
         if self.path=='/api/model':
             try:return self.reply({'model':self.model.probe()})
             except Exception:return self.reply({'error':'No local llama.cpp model detected. Launch with a local GGUF or start llama-server on the configured port.'},503)
-        if self.path in ('/','/index.html','/game.js','/music.js','/deluxe.js') or (self.path.startswith('/assets/') and self.path.endswith('.webp') and '/' not in self.path[len('/assets/'):]):return super().do_GET()
+        if self.path in ('/','/index.html','/identity.js','/game.js','/music.js','/deluxe.js') or (self.path.startswith('/assets/') and self.path.endswith('.webp') and '/' not in self.path[len('/assets/'):]):return super().do_GET()
         return self.send_error(404)
     def do_POST(self):
         if not self.allowed():return self.reply({'error':'Loopback only'},403)

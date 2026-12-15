@@ -1,5 +1,22 @@
 # Changelog
 
+## 3.3.0 — Regula core
+
+- A real node identity: secp256k1 keypair generated in-browser,
+  `jn1…` node id, CETI fingerprint, and a real Bitcoin address
+  derived from the key (display only). Same identity.dat format as
+  CETI plantlab — Save/Load in the NODE IDENTITY panel.
+- Signed block ledger: every receipt, chapter, and ending seals a
+  CRegulaBlock v1 (SHA256d canonical, RFC 6979 signature) from the
+  CHAMBER_ZERO_SIGNED_DISK_LOCK genesis. `/verify` now reports both
+  ledgers; `/identity` and `/chain` inspect the node.
+- Chain export/import in plantlab's `{checkpoint, blocks}` shape —
+  chains verify across both projects.
+- Memory-bounded ledgers: 64-block and 64-receipt windows fold into
+  checkpoints; balances and verification survive pruning. Legacy
+  saves migrate.
+- README links the CETI family: plantlab, ceti-homelab, SEAR.
+
 ## 3.2.1 — A real address
 
 - `/donate` and a DONATE button: the game's sats stay fictional, but

@@ -7,6 +7,7 @@ s=s.replace("url('assets/title.webp')","url('"+assets['title']+"')")
 s=re.sub(r'src="assets/(\w+)\.webp"',r'data-inline-asset="\1"',s)
 pre='<script>const EMBED_ASSETS='+json.dumps(assets,separators=(',',':'))+';document.querySelectorAll("[data-inline-asset]").forEach(e=>e.src=EMBED_ASSETS[e.dataset.inlineAsset]);</script>'
 s=s.replace('<script src="music.js"></script>',pre+'<script>'+p.joinpath('music.js').read_text()+'</script>')
+s=s.replace('<script src="identity.js"></script>','<script>'+p.joinpath('identity.js').read_text()+'</script>')
 s=s.replace('<script src="game.js"></script>','<script>'+p.joinpath('game.js').read_text()+'</script>')
 d=p.joinpath('deluxe.js').read_text().replace("'assets/'+asset+'.webp'","EMBED_ASSETS[asset]")
 s=s.replace('<script src="deluxe.js"></script>','<script>'+d+'</script>')

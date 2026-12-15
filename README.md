@@ -173,6 +173,7 @@ Talk naturally, click a suggested reply, or type:
 /skills  /train SKILL  /fitting  /fit MODULE  /unfit MODULE
 /clue  /decode  /sync  /compile  /assemble  /consent  /finish  /implant
 /assist  /speed 1|60|1440  /donate
+/identity  /chain  /verify
 ```
 
 The toolbar opens the market, skill queue, fitting bay, campaign timeline,
@@ -186,6 +187,8 @@ her help directly, and the SPEED button cycles the simulation clock.
 ![Mya assist and simulation speed](docs/screenshots/assist-speed.png)
 
 ![A contributed contract — The Two Clock Slips](docs/screenshots/contributed.png)
+
+![regula_core node identity panel](docs/screenshots/regula-core.png)
 
 ![Rook's hardware exchange](docs/screenshots/market.png)
 
@@ -206,6 +209,37 @@ her help directly, and the SPEED button cycles the simulation clock.
 ![The recovered memory gallery](docs/screenshots/gallery.png)
 
 ![On a phone](docs/screenshots/mobile.png)
+
+## regula_core — a real node identity
+
+The sats are fictional. The node is not. On first run the terminal
+generates a **secp256k1 node identity** in your browser — the same
+regula_core identity CETI plantlab uses: a `jn1…` node id, a CETI
+fingerprint, and a real Bitcoin address derived from the key (display
+only; the game never sends or receives). Every receipt, chapter, and
+ending also seals a **signed block** (SHA256d canonical header+payload,
+RFC 6979 signature) chained from the `CHAMBER_ZERO_SIGNED_DISK_LOCK`
+genesis. `/verify` checks both ledgers: the receipt chain and the
+signed block chain.
+
+- **Save / Load identity.dat** — the CETI identity format, byte for
+  byte. Whoever holds the file *is* the node; the key never leaves
+  your browser unless you export it.
+- **Export / Import chain** — `{checkpoint, blocks}`, the same shape
+  plantlab writes. A chain exported here verifies there, and back.
+- **Memory-bounded** — only the last 64 blocks and 64 receipts stay
+  loaded; older history folds into a checkpoint and still verifies
+  link by link. A long campaign's save stays small.
+
+## The CETI family
+
+Jero Terminal is one chamber of a larger house. The same regula_core
+identity and ledger run in [CETI plantlab](https://ceti.darknet.ca/plantlab/)
+— the greenhouse custodian simulation — whose source lives in
+[ceti-homelab](https://github.com/virtuehearts/ceti-homelab). The
+SEAR / LOCAL STATE panel in this terminal is the same local-state
+surface SEAR watches in the CETI code console. One identity format,
+one ledger format, every release linked.
 
 ## The story engine
 
@@ -300,9 +334,9 @@ Measured on the build in this repo (2026-12-15):
   every ending, save restored after reload.
 - 14 days of offline catch-up settles in **84 ms**; chain verification is
   sub-millisecond at campaign scale.
-- Sizes: `index.html` 13,719 B · `game.js` 59,947 B · `deluxe.js` 21,434 B ·
+- Sizes: `index.html` 14,476 B · `game.js` 63,710 B · `deluxe.js` 24,121 B ·
   `music.js` 8,330 B · `assets/` 6,120,752 B (25 WebP incl. portraits and logo concepts) · standalone single
-  file 8,819,691 B with zero external requests in rule mode.
+  file 8,840,768 B with zero external requests in rule mode.
 - Browser checks: title, new session, choices, every panel (market, skills,
   fitting, timeline, gallery, sound rack), daily mail, save/continue across
   reload, mobile layout, music auto-start — no page errors.
