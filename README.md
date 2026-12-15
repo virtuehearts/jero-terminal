@@ -1,5 +1,7 @@
 # Jero Terminal: The Source — Terminal Edition V3
 
+![Jero Terminal — The Source](assets/logo-banner.webp)
+
 ![Jero Terminal — a rain-lit Toronto window, a CRT, and a mind in the machine](assets/title.webp)
 
 **Darknet.ca Labs · Offline-first terminal RPG · A 14-day real-time campaign**
@@ -18,7 +20,7 @@ fictional, the sats are simulated, and every receipt is verified locally.
 
 ## Play
 
-- **Play now:** [ceti.darknet.ca/jero-terminal](https://ceti.darknet.ca/jero-terminal/) — or the GitHub Pages mirror of this repo. Enter a
+- **In the browser:** open `index.html` from this repo (GitHub Pages), enter a
   callsign, press **NEW SESSION**. The opening dialogue is immediate and needs
   no model download.
 - **One file, fully offline:** download `jero-terminal-the-source-v3.html`
@@ -35,7 +37,9 @@ fictional, the sats are simulated, and every receipt is verified locally.
      model weights or runtime are bundled.
 
 Model turns have a 35-second deadline and always fall back to authored
-dialogue, so the game is fully playable with no model at all.
+dialogue, so the game is fully playable with no model at all. (Qwen is a
+language model for dialogue only — it has nothing to do with the artwork;
+see Artwork below.)
 
 ## The campaign
 
@@ -93,6 +97,8 @@ Five endings, earned by what you did — not picked from a menu:
 Every transfer still respects the 14-day lock and a recorded consent —
 his for the body, hers for the implant. Deletion is the one ending that
 needs no one's permission but Mya's.
+
+![How a run ends — endings flow](docs/diagrams/endings-flow.png)
 
 ### The node
 
@@ -152,7 +158,31 @@ sound rack, and memory gallery without typing.
 
 ![On a phone](docs/screenshots/mobile.png)
 
-## Sound, artwork, saves
+## Artwork
+
+All artwork in Jero Terminal — the gallery scenes, the portraits, and the
+logo concepts — was produced with a custom model via MGPU. The visuals
+are 2D pixel artwork; no 3D models are used anywhere in the game. The
+terminal is the stage; the artwork is what Jero remembers: a rain-lit
+Toronto window, a CRT, the CN Tower, amber lamp light against teal
+shadow.
+
+| The title memory | The confrontation |
+| --- | --- |
+| ![Title artwork](assets/title.webp) | ![Confrontation artwork](assets/confrontation.webp) |
+| **First rain — EMBODIED** | **Tears in the rain — DELETED** |
+| ![Embodied ending artwork](assets/ending-embodied.webp) | ![Deleted ending artwork](assets/ending-deleted.webp) |
+| **AlphaWorld, 1998** | **The city he never left** |
+| ![AlphaWorld artwork](assets/alphaworld.webp) | ![City artwork](assets/city.webp) |
+
+### Logo concept
+
+The emblem: Jero's face fracturing out of the CRT, the window and the
+lamp from the title memory framing him.
+
+![Jero Terminal logo concept](assets/logo-emblem.webp)
+
+## Sound and saves
 
 - Six generative analog moods (Deep Drift, Spiral, Pulse, Cathedral, Night
   Garden, Signal) adapted from the CETI PlantLab synth, a 32-voice PCM
@@ -162,8 +192,11 @@ sound rack, and memory gallery without typing.
   every confrontation, Pulse while a contract runs, Cathedral at the
   source, Night Garden for a shared signal, Deep Drift after a deletion.
   The sound rack can pin any mood manually.
-- 21 artworks: 17 recovered memories plus the confrontation and the three
-  ending scenes, unlocking through chapters, contracts, and endings.
+
+![CETI sound engine diagram](docs/diagrams/sound-engine.png)
+- 21 gallery artworks (plus the Jero and Mya portraits): 17 recovered
+  memories, the confrontation, and the three ending scenes, unlocking
+  through chapters, contracts, and endings.
 - Autosave, three manual slots, and JSON save export/import. V3 uses its own
   storage keys — V2 saves are not compatible. Export a backup before clearing
   browser storage.
@@ -188,7 +221,7 @@ Measured on the build in this repo (2026-12-15):
 - 14 days of offline catch-up settles in **84 ms**; chain verification is
   sub-millisecond at campaign scale.
 - Sizes: `index.html` 13,432 B · `game.js` 48,979 B · `deluxe.js` 20,664 B ·
-  `music.js` 8,330 B · `assets/` 5,888,933 B (23 WebP incl. portraits) · standalone single
+  `music.js` 8,330 B · `assets/` 6,124,585 B (25 WebP incl. portraits and logo concepts) · standalone single
   file 8,495,066 B with zero external requests in rule mode.
 - Browser checks: title, new session, choices, every panel (market, skills,
   fitting, timeline, gallery, sound rack), daily mail, save/continue across
@@ -207,13 +240,14 @@ index.html                  title screen + terminal UI
 game.js                     campaign engine: arcs, ledger, skills, contracts
 deluxe.js                   presentation: menus, panels, gallery, sound rack
 music.js                    analog synth + PCM sampler
-assets/                     21 artworks (WebP): memories, confrontation, endings
+assets/                     25 WebP: 21 gallery artworks, portraits, logo concepts
 LICENSE                     MIT
 run_local.py                loopback launcher + local llama.cpp bridge
 build_standalone.py         builds the single-file offline edition
 test_game.js                node test suite
 story.txt                   premise handed to the local model
 docs/screenshots/           README screenshots
+docs/diagrams/              sound engine and endings diagrams
 legacy/2025-vercel/         the original 2025 build, preserved (see its note)
 ```
 
