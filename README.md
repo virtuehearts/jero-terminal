@@ -18,7 +18,7 @@ fictional, the sats are simulated, and every receipt is verified locally.
 
 ## Play
 
-- **In the browser:** open `index.html` from this repo (GitHub Pages), enter a
+- **Play now:** [ceti.darknet.ca/jero-terminal](https://ceti.darknet.ca/jero-terminal/) — or the GitHub Pages mirror of this repo. Enter a
   callsign, press **NEW SESSION**. The opening dialogue is immediate and needs
   no model download.
 - **One file, fully offline:** download `jero-terminal-the-source-v3.html`
@@ -188,7 +188,7 @@ Measured on the build in this repo (2026-12-15):
 - 14 days of offline catch-up settles in **84 ms**; chain verification is
   sub-millisecond at campaign scale.
 - Sizes: `index.html` 13,432 B · `game.js` 48,979 B · `deluxe.js` 20,664 B ·
-  `music.js` 8,330 B · `assets/` 5,888,933 B (21 WebP) · standalone single
+  `music.js` 8,330 B · `assets/` 5,888,933 B (23 WebP incl. portraits) · standalone single
   file 8,495,066 B with zero external requests in rule mode.
 - Browser checks: title, new session, choices, every panel (market, skills,
   fitting, timeline, gallery, sound rack), daily mail, save/continue across
