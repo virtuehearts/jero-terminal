@@ -1,0 +1,6 @@
+models/
+*.gguf
+__pycache__/
+*.orig
+.DS_Store
+jero-terminal-the-source-v3.html

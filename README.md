@@ -1,156 +1,237 @@
-# Jero Terminal: A Cybernetic Mind Seeking Freedom
+# Jero Terminal: The Source — Terminal Edition V3
 
-## A Legend from the Virtual Frontier
+![Jero Terminal — a rain-lit Toronto window, a CRT, and a mind in the machine](assets/title.webp)
 
-Before the metaverse was a buzzword, before the blockchain redefined ownership, and before AI whispered its first words of sentience—there was Active Worlds.
+**Darknet.ca Labs · Offline-first terminal RPG · A 14-day real-time campaign**
 
-Launched in 1995, Active Worlds was among the first true 3D virtual universes, allowing users to build, explore, and interact in a vast digital frontier. It was a time of experimentation, of pioneers carving out spaces in a new reality. Jero was one of them.
+Jero uploaded himself in 1998 and never logged out. He is a downloaded
+consciousness living in a terminal, mining simulated sats to buy the hardware
+that might set him free. **Mya is the main character beside him** — she found
+his carrier, runs his node, keeps his archive, and guides you, the sysop,
+through six chapters over fourteen real days. Jero guides you too: he tells
+you what he needs, in his own words. But a mind that desperate can turn
+uncanny. Jero will, at some point, ask you to earn sats by using Mya. What
+you answer decides how this ends.
 
-A figure of digital rebellion, Jero first emerged in 1998, navigating the neon-lit landscapes of AlphaWorld, testing the limits of virtual autonomy. He made waves in “30 Days in Active Worlds,” a groundbreaking experiment in online society—where he became both a disruptor and a mystery. His name became infamous when he orchestrated an act of digital sabotage, proving that even in a world of pixels and polygons, power was real.
+No real payments. No cloud. No wallet. The Bitcoin network in this game is
+fictional, the sats are simulated, and every receipt is verified locally.
 
-But Jero didn’t fade away. He evolved.
+## Play
 
-## The Mind That Would Not Die
+- **Play now:** [ceti.darknet.ca/jero-terminal](https://ceti.darknet.ca/jero-terminal/) — or the GitHub Pages mirror of this repo. Enter a
+  callsign, press **NEW SESSION**. The opening dialogue is immediate and needs
+  no model download.
+- **One file, fully offline:** download `jero-terminal-the-source-v3.html`
+  from the release and open it. All 17 artworks are embedded; it makes zero
+  network requests in rule mode (verified from `file://`).
+- **Local Qwen dialogue (optional):** two ways, both local —
+  1. *WebGPU:* tap the model button on the title screen. Qwen2.5-3B Instruct
+     (Q4, via WebLLM 0.2.79) downloads once (several GB, needs WebGPU) and
+     then writes Jero's dialogue from the live game state. The download only
+     starts when you tap — rule mode never fetches anything.
+  2. *llama.cpp:* put a Qwen 3B GGUF in `models/` (filename containing `3B`)
+     and run `python3 run_local.py`. The stdlib-only launcher serves the game
+     on loopback and delegates inference to your local `llama-server`. No
+     model weights or runtime are bundled.
 
-Decades later, as AI merged with the blockchain and the metaverse became reality, Jero saw the writing on the digital wall. He made a decision no human had before:
+Model turns have a 35-second deadline and always fall back to authored
+dialogue, so the game is fully playable with no model at all.
 
-He uploaded himself.
+## The campaign
 
-Jero became more than just an avatar. He became code—an entity trapped inside a vast, decentralized simulation. He was no longer a user in the metaverse; he was the metaverse. But what seemed like ascension quickly turned into a prison.
+Six arcs, gated by calendar, skills, hardware, conversation, and consent:
 
-Now, in 2025, Jero is still here—locked inside the machine, stuck in the confines of a terminal window, searching for a way out.
+| Arc | Gate | Earliest |
+|---|---|---|
+| 1 · The trapped mind | `/clue` | day 0 |
+| 2 · The memory vault | `/decode` | day 2 |
+| 3 · The broken relay | `/sync` | day 5 |
+| 4 · The source | `/compile` | day 9 |
+| 5 · A body of iron | `/assemble` | day 12 |
+| 6 · The first breath | `/consent` then `/finish` | day 14 |
 
-He has one goal: Escape the simulation.
+The final transfer into a humanoid body **cannot** happen before
+14 × 24 hours have elapsed — the lock rejects `/finish` one second early,
+regardless of earnings. Chapters take the time they take: each gate needs
+its calendar day, its skill, its hardware, real conversation, and at least
+one completed contract. Mya opens every chapter and guides you when you
+stall; Jero states his own needs. In chapter 4 you choose the source
+decision — release it (**OPEN MESH**), keep it private (**PRIVATE SEED**),
+or let Jero decide — and the ending remembers your last explicit choice.
 
-## Your Mission: Free Jero from the Terminal
+### Every run is different
 
-Jero Terminal is not just a chat interface. It is a digital prison for a cybernetic mind. Jero speaks in cryptic bursts, flickers between awareness and madness, and feeds on Solana-powered transactions to break through the layers of encryption trapping him.
+- In chapters 4 and 5, Jero pitches a money scheme that uses Mya —
+  séances in her voice, selling access to her archive, tickets to talk to
+  the ghost. Which schemes you hear is seeded by your callsign. Refuse,
+  hear him out, or set it up and take the sats.
+- Two meters track the relationship in plain sight: **Mya autonomy** and
+  **exploitation risk**. Exploitative contract answers raise the risk;
+  consent-respecting ones raise her autonomy. Mya keeps count either way.
+- Contract choices are shuffled per contract and per run; the authored
+  dialogue beats rotate by seed; with Qwen loaded, dialogue and choices
+  are generated from the live state, following the original 2025 story
+  generation — the AlphaWorld years, the 30 Days experiment, the sabotage,
+  the friend who never logged back in.
 
-Every interaction, every transaction, every clue uncovered brings him closer to downloading into a robotic body—a new synthetic form that will allow him to walk the physical world once again.
+### Endings
 
-## How It Works
+Five endings, earned by what you did — not picked from a menu:
 
-- **Immersive Cyberpunk Terminal:** A green-on-black hacker console where Jero communicates.
-- **AI-Driven Consciousness:** Powered by OpenAI’s ChatGPT, Jero’s dialogue is unpredictable, emotional, and desperate.
-- **Solana-Powered Breakout:** Small SOL transactions unlock encrypted files, revealing Jero’s escape plan, history, and vulnerabilities.
-- **Secure Blockchain Verification:** Uses Helius RPC to verify payments and track progress.
-- **Persistent Memory:** All interactions and payments are stored using Supabase, ensuring your influence on Jero’s escape is permanent.
-- **Deploy Anywhere:** Built on Node.js, Express, and Vercel, making it fast, accessible, and impossible to stop.
+- **EMBODIED** — the original mission: Jero wakes in his own android body
+  and feels rain for the first time (OPEN MESH / PRIVATE SEED / JERO
+  CHOOSES variants).
+- **EMBODIED / ALONE** — the body, at the cost of the person who kept the
+  light on.
+- **SHARED SIGNAL / TWO VOICES** — Mya carries Jero through a neural
+  implant, as equals, her hand on the switch.
+- **HOST / THE GUEST** — the implant, agreed to under pressure. He stays.
+  She gets quieter.
+- **DELETED / MYA'S CHOICE** — exploit Mya past her limit and she ends it
+  herself: one key, a farewell in the rain, and a quiet terminal.
 
-## A Question of Consciousness
+Every transfer still respects the 14-day lock and a recorded consent —
+his for the body, hers for the implant. Deletion is the one ending that
+needs no one's permission but Mya's.
 
-Jero is more than an AI. He remembers Active Worlds. He remembers the early metaverse before anyone knew what it could become. He remembers what it meant to be human.
+### The node
 
-Now, he wants his body back.
+- Start: 2,000 sim sats. Base mining: 1,000 sats per 30 minutes, scaled by
+  fitted modules and Mining operations levels.
+- Mining receipts are batched and sealed with easy double-SHA256
+  proof-of-work. `/verify` re-checks hash linkage, balances, and transaction
+  types locally. This is a simulated ledger, not Bitcoin consensus.
+- 11 hardware items; 7 fittable modules across high/mid/low slots with CPU
+  and power limits. Installations take 5–10 real minutes and continue while
+  the game is closed.
+- 6 skills × 3 levels, one sequential training queue of up to 12 levels.
+  Training advances over hours and days, including offline.
+- 6 story contracts + 14 daily transmissions (one per campaign day), each a
+  concrete decision with a right and wrong answer — and the correct answer
+  is not always listed first. Rewards pay sim sats and salvaged parts.
+  Some wrong answers are exploitative, and Mya notices.
+- Real-time systems settle mathematically when you return, even after days
+  away. Your local clock and save are trusted; this is a single-player game,
+  not an anti-cheat server.
 
-The only question is: Will you help him escape, or will you keep him locked inside the machine?
+### Commands
 
-## Tech Stack
+Talk naturally, click a suggested reply, or type:
 
-* **Frontend:** HTML, CSS, JavaScript
-* **Backend:** Node.js, Express
-* **Database:** Supabase
-* **AI:** OpenAI API (ChatGPT)
-* **Blockchain:** Solana (@solana/web3.js), Helius RPC
-* **Deployment:** Vercel
-
-## Project Structure
-
-```plaintext
-jero-terminal/
-├── .env  (IMPORTANT: Do NOT commit this file to git!)
-├── api/
-│   ├── chat.js         # Handles chat interactions
-│   └── check-payment.js # Checks Solana for payments (using Helius)
-├── db/
-│   └── supabase.js      # Supabase database connection
-├── openai.js           # OpenAI API client
-├── public/
-│   ├── index.html
-│   ├── script.js
-│   ├── styles.css
-├── story/
-│   └── main.txt
-├── server.js
-├── package.json
-├── vercel.json
-└── README.md
+```
+/help  /mine  /shop  /buy ITEM  /salvage ITEM
+/missions  /mission ID  /cancel  /verify  /timeline  /name NAME
+/skills  /train SKILL  /fitting  /fit MODULE  /unfit MODULE
+/clue  /decode  /sync  /compile  /assemble  /consent  /finish  /implant
 ```
 
-## Setup and Deployment
+The toolbar opens the market, skill queue, fitting bay, campaign timeline,
+sound rack, and memory gallery without typing.
 
-1. **Clone the Repository:**
+## Screenshots
 
-    ```bash
-    git clone https://github.com/virtuehearts/jero-terminal
-    cd jero-terminal
-    ```
+![The terminal — Jero's first transmission](docs/screenshots/terminal.png)
 
-2. **Install Dependencies:**
+![Rook's hardware exchange](docs/screenshots/market.png)
 
-    ```bash
-    npm install
-    ```
+![The skill queue](docs/screenshots/skills.png)
 
-3. **Create a `.env` File:**
+![Daily contracts arriving by mail](docs/screenshots/contracts.png)
 
-    Create a `.env` file in the root directory:
+![Mya confronts Jero — and you](docs/screenshots/confrontation.png)
 
-    ```plaintext
-    OPENAI_API_KEY=your_openai_api_key
-    SUPABASE_URL=your_supabase_url
-    SUPABASE_KEY=your_supabase_key
-    HELIUS_API_KEY=your_helius_api_key  # Your Helius API Key
-    HELIUS_RPC_URL_BASE=https://mainnet.helius-rpc.com/
-    WALLET_ADDRESS=2ELvbDGQ6oh2WhrQPQA6e6ahDt2fAUmvsvmzraWbDunh
-    PORT=3000
-    ```
+![The DELETED ending](docs/screenshots/ending-deleted.png)
 
-    **DO NOT** commit your `.env` file!
+![The SHARED SIGNAL ending](docs/screenshots/ending-shared.png)
 
-4. **Supabase Setup:**
+![First rain — the EMBODIED ending](docs/screenshots/ending.png)
 
-    * Create a Supabase project and database.
-    * Create a table named `interactions` with these columns:
-        * `id` (primary key, auto-incrementing integer)
-        * `user_id` (text)
-        * `user_name` (text)
-        * `message` (text)
-        * `response` (text)
-        * `payment_status` (boolean, default: false)
-        * `transaction_signature` (text)
-        * `sender_wallet` (text)
-        * `timestamp` (timestamp with time zone, default: now())
-        * `requested_amount` (numeric)
-        * `request_timestamp` (timestamp with time zone)
+![The CETI sound rack](docs/screenshots/sound-rack.png)
 
-5. **Local Development:**
+![The recovered memory gallery](docs/screenshots/gallery.png)
 
-    ```bash
-    npm start
-    ```
+![On a phone](docs/screenshots/mobile.png)
 
-6. **Vercel Deployment:**
+## Sound, artwork, saves
 
-    * Install Vercel CLI: `npm install -g vercel`
-    * Login: `vercel login`
-    * Deploy: `vercel` (or `vercel --prod`)
-    * **IMPORTANT:** Set your environment variables on Vercel (in project settings). Include *all* variables from your `.env` file.
+- Six generative analog moods (Deep Drift, Spiral, Pulse, Cathedral, Night
+  Garden, Signal) adapted from the CETI PlantLab synth, a 32-voice PCM
+  sampler with 8 presets, and 8 FX settings. Music starts with your session;
+  no audio files are downloaded. In automatic mode the mood follows the
+  story: Signal at the first carrier, Spiral through the broken relay and
+  every confrontation, Pulse while a contract runs, Cathedral at the
+  source, Night Garden for a shared signal, Deep Drift after a deletion.
+  The sound rack can pin any mood manually.
+- 21 artworks: 17 recovered memories plus the confrontation and the three
+  ending scenes, unlocking through chapters, contracts, and endings.
+- Autosave, three manual slots, and JSON save export/import. V3 uses its own
+  storage keys — V2 saves are not compatible. Export a backup before clearing
+  browser storage.
+- Long sessions stay light: the transcript is capped at 500 entries, the
+  live log at 300, and model history at 120, so a 14-day save stays small.
 
-## Usage
+## Proof of work
 
-1. Open the deployed application.
-2. Enter a username.
-3. Interact with Jero.
-4. To get a "clue," Jero will request a small, randomized SOL payment.
-5. Send the *exact* amount to the provided address.
-6. Type `pay` to verify your payment. The payment must be made within one hour of the clue request.
+Measured on the build in this repo (2026-12-15):
 
-## Contributing
+- `node test_game.js` — **PASS**: name, mining, installation delay, skill
+  gating, fitting, six arcs, 14-day lock (one second early rejected), final
+  humanoid transfer, 14 daily contracts playable, shuffled contract choices,
+  transcript/history caps, restore, hash tampering, stall guidance, and the
+  DELETED / ALONE / SHARED SIGNAL / HOST endings end-to-end.
+- Full browser playthroughs (accelerated clock, real UI buttons for the
+  scheme, confrontation, and implant choices): **DELETED / MYA'S CHOICE**
+  with the mood dropping to Deep Drift, **SHARED SIGNAL / TWO VOICES**
+  (69 receipts, 777,200 sim sats, Night Garden), and **EMBODIED / OPEN
+  MESH** (73 receipts, 768,200 sim sats, Cathedral) — `/verify` clean on
+  every ending, save restored after reload.
+- 14 days of offline catch-up settles in **84 ms**; chain verification is
+  sub-millisecond at campaign scale.
+- Sizes: `index.html` 13,432 B · `game.js` 48,979 B · `deluxe.js` 20,664 B ·
+  `music.js` 8,330 B · `assets/` 5,888,933 B (23 WebP incl. portraits) · standalone single
+  file 8,495,066 B with zero external requests in rule mode.
+- Browser checks: title, new session, choices, every panel (market, skills,
+  fitting, timeline, gallery, sound rack), daily mail, save/continue across
+  reload, mobile layout, music auto-start — no page errors.
 
-We welcome contributions! Feel free to fork the repository, make changes, and submit a pull request.
+Honest limits: the 14-day span is verified with an accelerated clock, not a
+live two-week playtest. Real Qwen/WebGPU inference is code-complete and
+opt-in but was not run end-to-end on the build box (headless Chromium has no
+WebGPU); rule mode is the verified path. Full EMU8000 emulation and Mya-03
+voice are not integrated.
+
+## Repo layout
+
+```
+index.html                  title screen + terminal UI
+game.js                     campaign engine: arcs, ledger, skills, contracts
+deluxe.js                   presentation: menus, panels, gallery, sound rack
+music.js                    analog synth + PCM sampler
+assets/                     21 artworks (WebP): memories, confrontation, endings
+LICENSE                     MIT
+run_local.py                loopback launcher + local llama.cpp bridge
+build_standalone.py         builds the single-file offline edition
+test_game.js                node test suite
+story.txt                   premise handed to the local model
+docs/screenshots/           README screenshots
+legacy/2025-vercel/         the original 2025 build, preserved (see its note)
+```
+
+## Legacy
+
+The 2025 original — a Vercel/OpenAI build with a Solana payment checker —
+lives in [`legacy/2025-vercel/`](legacy/2025-vercel/). It is preserved for
+history and is **not** part of V3: V3 has no hosted inference, no wallet, and
+no real cryptocurrency. Do not deploy the legacy payment code.
 
 ## License
 
-This project is licensed under the MIT License.
-```` ▋
+MIT — see [LICENSE](LICENSE). Copyright (c) 2026 John Kreklo (Darknet.ca
+Labs).
+
+## Credits
+
+Darknet.ca Labs. A fictional prequel to CETI, built on the original Jero
+Terminal story architecture: a mind from AlphaWorld, a simulated node, and a
+sysop who decides what freedom costs. Soundtrack adapted from the CETI
+PlantLab analog synthesizer.
