@@ -238,8 +238,11 @@ identity and ledger run in [CETI plantlab](https://ceti.darknet.ca/plantlab/)
 — the greenhouse custodian simulation — whose source lives in
 [ceti-homelab](https://github.com/virtuehearts/ceti-homelab). The
 SEAR / LOCAL STATE panel in this terminal is the same local-state
-surface SEAR watches in the CETI code console. One identity format,
-one ledger format, every release linked.
+surface SEAR watches in the CETI code console. And
+[StoryBlocks](https://ceti.darknet.ca/storyblocks/)
+([repo](https://github.com/virtuehearts/StoryBlocks)) seals stories
+to the same ledger. One identity format, one ledger format, every
+release linked.
 
 ## The story engine
 
