@@ -82,6 +82,23 @@ cryptocurrency.
 Vercel/Express build with OpenAI chat and a Solana payment checker.
 Preserved under `legacy/2025-vercel/`. Not part of V3; do not deploy its
 payment code.
+## 3.2.0 — The archive grows
+
+- Six new contracts (day15–day20): clock slips, a message meant for one
+  person, Mya's night off, a blank in the roster, a socket that fits,
+  and the second key. Respectful answers raise Mya's autonomy; lending
+  the full archive pass counts as exploitation.
+- Three transmissions from the outside world (days 3, 7, 11).
+- Twelve new dialogue beats — the friend who signed off twice, the
+  disconnect tone, the knock that sounds like a cup being put down.
+- Two new schemes: Borrowed Yes and The Night Slot, each with Mya's own
+  refusal line.
+- Mya's archive entries close the SHARED SIGNAL and ALONE endings.
+- Mya's assist lines refreshed; the calendar gate now answers in her
+  words: "More sim sats won't make the clock run faster."
+- Contributed via ChatGPT at the sysop's invitation; reviewed against
+  canon.
+
 ## 3.1.0 — The custodian update
 
 - **Story engine:** every narrative surface is now a story block with a

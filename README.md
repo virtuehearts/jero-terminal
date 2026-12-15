@@ -21,7 +21,9 @@ point Jero will ask you to earn by using her. What you answer decides
 how this ends: a body of his own, a shared signal, a guest who stays too
 long — or Mya ending him herself.
 
-Six chapters. Five endings. Every run different. The campaign unfolds
+Six chapters. Five endings. Twenty contracts, three transmissions from
+the outside world, and a mystery that refuses to solve itself. Every run
+different. The campaign unfolds
 over fourteen days of real time — or faster, if you run the simulation
 hot.
 
@@ -290,9 +292,9 @@ Measured on the build in this repo (2026-12-15):
   every ending, save restored after reload.
 - 14 days of offline catch-up settles in **84 ms**; chain verification is
   sub-millisecond at campaign scale.
-- Sizes: `index.html` 13,679 B · `game.js` 52,683 B · `deluxe.js` 21,434 B ·
+- Sizes: `index.html` 13,679 B · `game.js` 59,605 B · `deluxe.js` 21,434 B ·
   `music.js` 8,330 B · `assets/` 6,124,585 B (25 WebP incl. portraits and logo concepts) · standalone single
-  file 8,812,387 B with zero external requests in rule mode.
+  file 8,819,309 B with zero external requests in rule mode.
 - Browser checks: title, new session, choices, every panel (market, skills,
   fitting, timeline, gallery, sound rack), daily mail, save/continue across
   reload, mobile layout, music auto-start — no page errors.
@@ -334,6 +336,12 @@ MIT — see [LICENSE](LICENSE). Copyright (c) 2026 John Kreklo (Darknet.ca
 Labs).
 
 ## Credits
+
+Additional contracts, dialogue beats, schemes, transmissions, ending
+epilogues, and Mya assist lines were contributed via ChatGPT at the
+sysop's invitation and reviewed against canon before shipping — the
+desk with the crossed-out minutes, the bench facing the door, and the
+server that will keep trying are theirs.
 
 Darknet.ca Labs. A fictional prequel to CETI, built on the original Jero
 Terminal story architecture: a mind from AlphaWorld, a simulated node, and a
