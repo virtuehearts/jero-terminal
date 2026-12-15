@@ -1,0 +1,84 @@
+# Changelog
+
+## V3.0.0 — Terminal Edition (2026-12-15)
+
+The unfinished terminal game, finished. V3 is a ground-up offline-first
+rewrite of the 2025 original: no hosted inference, no wallet, no real
+cryptocurrency.
+
+### Campaign
+- Six chapters over a 14-day real-time campaign, gated by calendar,
+  skills, hardware, conversation, consent, and at least one completed
+  contract per chapter. The humanoid transfer is locked until
+  14 × 24 hours have elapsed.
+- Mya is the main character beside Jero: she opens every chapter, guides
+  the sysop when play stalls, and Jero states his own needs in-character.
+  Portraits follow the current speaker.
+- Five endings: EMBODIED (OPEN MESH / PRIVATE SEED / JERO CHOOSES),
+  EMBODIED / ALONE, SHARED SIGNAL / TWO VOICES and HOST / THE GUEST via
+  the neural implant path, and DELETED / MYA'S CHOICE.
+- Exploitation and Mya-autonomy meters. In chapters 4–5 Jero pitches
+  seeded money schemes that use Mya (séances, archive access, ghost
+  tickets); exploitative contract answers also raise the risk. Past the
+  limit, Mya confronts both of you — stand with her, stand with him, or
+  talk them down if you have earned her trust.
+- Every run differs: callsign-seeded schemes and dialogue beats, shuffled
+  contract choices, and state-driven generated dialogue with Qwen.
+- 6 story contracts + 14 daily transmissions. Contract choices are shuffled
+  per contract, so the right answer is not always listed first.
+
+### Node simulation
+- Simulated mining (1,000 sats / 30 min base), batched double-SHA256
+  proof-of-work receipts, local `/verify` of hash linkage and balances.
+- 11 hardware items, 7 fittable modules (CPU/power/slot limits), 6 skills
+  × 3 levels with a 12-level training queue. Installs and training advance
+  while the game is closed; 14 days of catch-up settles in ~84 ms.
+
+### Interface and sound
+- CRT terminal with suggested replies and free-text dialogue, market /
+  skills / fitting / timeline panels, memory gallery (17 artworks),
+  autosave + 3 slots + JSON export/import.
+- Six generative analog moods and a 32-voice PCM sampler adapted from the
+  CETI PlantLab synth; music starts with the session, nothing downloads.
+  Automatic mode follows the story (chapter, contract, confrontation,
+  ending); the rack can pin a mood manually.
+- Four new same-style artworks: the confrontation and the DELETED /
+  implant / first-rain ending scenes (21 total, all in the gallery).
+- Session memory is capped (transcript 500, live log 300, model history
+  120) so long campaigns stay light.
+
+### Local model (optional)
+- Rule mode is the default and fully playable offline.
+- Qwen2.5-3B via WebGPU (WebLLM) downloads only when the player taps the
+  model button; on localhost, `run_local.py` bridges to a local
+  llama.cpp GGUF instead. Model turns time out at 35 s into authored
+  fallback dialogue.
+
+### Fixes over the V3 draft
+- Page title corrected to V3; favicon and meta description added.
+- Model probe no longer spams `/api/model` 404s on static hosting, and no
+  longer auto-downloads several GB of model weights on page load.
+- `/help` now lists every command, including `/compile`, `/consent`,
+  `/name`, and `/cancel`.
+- `/skills`, `/fitting`, and the side panel show readable names and
+  numbers instead of raw keys and JSON.
+- The source-decision branch now follows the player's last explicit
+  choice ("Release the source" / "Keep the source private" /
+  "Let Jero decide").
+- Ending epilogues per branch, with a save-export reminder.
+- Launcher returns a clean message when no local model is running.
+
+### Verification
+- `node test_game.js` passes, including daily-contract playability,
+  shuffled choices, memory caps, stall guidance, and the DELETED / ALONE /
+  SHARED SIGNAL / HOST endings.
+- Browser playthroughs to DELETED, SHARED SIGNAL, and EMBODIED / OPEN
+  MESH with situation-music checks per ending. Real WebGPU inference
+  remains unverified on the build box.
+- MIT license.
+
+## V1 — 2025 original (legacy)
+
+Vercel/Express build with OpenAI chat and a Solana payment checker.
+Preserved under `legacy/2025-vercel/`. Not part of V3; do not deploy its
+payment code.
