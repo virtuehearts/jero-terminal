@@ -1,5 +1,35 @@
 # Changelog
 
+## 3.2.0 — The archive grows
+
+- Six new contracts (day15–day20): clock slips, a message meant for one
+  person, Mya's night off, a blank in the roster, a socket that fits,
+  and the second key. Respectful answers raise Mya's autonomy; lending
+  the full archive pass counts as exploitation.
+- Three transmissions from the outside world (days 3, 7, 11).
+- Twelve new dialogue beats — the friend who signed off twice, the
+  disconnect tone, the knock that sounds like a cup being put down.
+- Two new schemes: Borrowed Yes and The Night Slot, each with Mya's own
+  refusal line.
+- Mya's archive entries close the SHARED SIGNAL and ALONE endings.
+- Mya's assist lines refreshed; the calendar gate now answers in her
+  words: "More sim sats won't make the clock run faster."
+- Contributed via ChatGPT at the sysop's invitation; reviewed against
+  canon.
+
+## 3.1.0 — The custodian update
+
+- **Story engine:** every narrative surface is now a story block with a
+  priority (confrontation 100 → dialogue 10); one dispatcher routes
+  choices and typed input, so blocks can never fight over the moment.
+- **Mya assist:** Mya acts like a custodian — orders gate hardware,
+  queues training, fits modules, and researches contracts (marking the
+  answer her archive rejects). MYA ASSIST panel + `/assist`.
+- **Simulation speed:** 1× / 60× / 1440× campaign clock (SPEED button,
+  `/speed`). The fourteen days always count.
+- README: mysterious new description, Origins (founding + back story),
+  story engine diagram.
+
 ## V3.0.0 — Terminal Edition (2026-12-15)
 
 The unfinished terminal game, finished. V3 is a ground-up offline-first
@@ -82,33 +112,3 @@ cryptocurrency.
 Vercel/Express build with OpenAI chat and a Solana payment checker.
 Preserved under `legacy/2025-vercel/`. Not part of V3; do not deploy its
 payment code.
-## 3.2.0 — The archive grows
-
-- Six new contracts (day15–day20): clock slips, a message meant for one
-  person, Mya's night off, a blank in the roster, a socket that fits,
-  and the second key. Respectful answers raise Mya's autonomy; lending
-  the full archive pass counts as exploitation.
-- Three transmissions from the outside world (days 3, 7, 11).
-- Twelve new dialogue beats — the friend who signed off twice, the
-  disconnect tone, the knock that sounds like a cup being put down.
-- Two new schemes: Borrowed Yes and The Night Slot, each with Mya's own
-  refusal line.
-- Mya's archive entries close the SHARED SIGNAL and ALONE endings.
-- Mya's assist lines refreshed; the calendar gate now answers in her
-  words: "More sim sats won't make the clock run faster."
-- Contributed via ChatGPT at the sysop's invitation; reviewed against
-  canon.
-
-## 3.1.0 — The custodian update
-
-- **Story engine:** every narrative surface is now a story block with a
-  priority (confrontation 100 → dialogue 10); one dispatcher routes
-  choices and typed input, so blocks can never fight over the moment.
-- **Mya assist:** Mya acts like a custodian — orders gate hardware,
-  queues training, fits modules, and researches contracts (marking the
-  answer her archive rejects). MYA ASSIST panel + `/assist`.
-- **Simulation speed:** 1× / 60× / 1440× campaign clock (SPEED button,
-  `/speed`). The fourteen days always count.
-- README: mysterious new description, Origins (founding + back story),
-  story engine diagram.
-

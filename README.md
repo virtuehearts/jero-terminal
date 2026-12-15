@@ -67,7 +67,7 @@ person who refused to treat him as a product — or let him treat her as one.
   callsign, press **NEW SESSION**. The opening dialogue is immediate and needs
   no model download.
 - **One file, fully offline:** download `jero-terminal-the-source-v3.html`
-  from the release and open it. All 17 artworks are embedded; it makes zero
+  from the release and open it. All 25 WebP assets are embedded; it makes zero
   network requests in rule mode (verified from `file://`).
 - **Local Qwen dialogue (optional):** two ways, both local —
   1. *WebGPU:* tap the model button on the title screen. Qwen2.5-3B Instruct
@@ -172,14 +172,20 @@ Talk naturally, click a suggested reply, or type:
 /missions  /mission ID  /cancel  /verify  /timeline  /name NAME
 /skills  /train SKILL  /fitting  /fit MODULE  /unfit MODULE
 /clue  /decode  /sync  /compile  /assemble  /consent  /finish  /implant
+/assist  /speed 1|60|1440
 ```
 
 The toolbar opens the market, skill queue, fitting bay, campaign timeline,
-sound rack, and memory gallery without typing.
+sound rack, and memory gallery without typing. The MYA ASSIST panel offers
+her help directly, and the SPEED button cycles the simulation clock.
 
 ## Screenshots
 
 ![The terminal — Jero's first transmission](docs/screenshots/terminal.png)
+
+![Mya assist and simulation speed](docs/screenshots/assist-speed.png)
+
+![A contributed contract — The Two Clock Slips](docs/screenshots/contributed.png)
 
 ![Rook's hardware exchange](docs/screenshots/market.png)
 
@@ -282,8 +288,10 @@ Measured on the build in this repo (2026-12-15):
 - `node test_game.js` — **PASS**: name, mining, installation delay, skill
   gating, fitting, six arcs, 14-day lock (one second early rejected), final
   humanoid transfer, 14 daily contracts playable, shuffled contract choices,
-  transcript/history caps, restore, hash tampering, stall guidance, and the
-  DELETED / ALONE / SHARED SIGNAL / HOST endings end-to-end.
+  transcript/history caps, restore, hash tampering, stall guidance, the
+  DELETED / ALONE / SHARED SIGNAL / HOST endings end-to-end, simulation
+  speed, story-block priority, Mya assist, and the contributed contracts,
+  transmissions, beats, and schemes.
 - Full browser playthroughs (accelerated clock, real UI buttons for the
   scheme, confrontation, and implant choices): **DELETED / MYA'S CHOICE**
   with the mood dropping to Deep Drift, **SHARED SIGNAL / TWO VOICES**
@@ -293,7 +301,7 @@ Measured on the build in this repo (2026-12-15):
 - 14 days of offline catch-up settles in **84 ms**; chain verification is
   sub-millisecond at campaign scale.
 - Sizes: `index.html` 13,679 B · `game.js` 59,605 B · `deluxe.js` 21,434 B ·
-  `music.js` 8,330 B · `assets/` 6,124,585 B (25 WebP incl. portraits and logo concepts) · standalone single
+  `music.js` 8,330 B · `assets/` 6,120,752 B (25 WebP incl. portraits and logo concepts) · standalone single
   file 8,819,309 B with zero external requests in rule mode.
 - Browser checks: title, new session, choices, every panel (market, skills,
   fitting, timeline, gallery, sound rack), daily mail, save/continue across
