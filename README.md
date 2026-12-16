@@ -389,7 +389,7 @@ Labs).
 Jero Terminal is complete and free, and its sats are fictional. If the
 story moved you, real support keeps the lights on at Darknet.ca Labs:
 
-**BTC:** `bc1q9eujwgks3r8sx2tscd68m9wsh7af2wkgry2w4n`
+**BTC:** `bc1pf694qwsg6xlm8c0wd6q2uec48fyv3ejd7h3e4vtpkgdmjjqs3mds68x0lz`
 
 No perks, no unlocks — just a terminal kept warm. In game: `/donate`.
 

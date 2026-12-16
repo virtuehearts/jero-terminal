@@ -107,7 +107,7 @@ run('S.arc=3;S.schemeId="night-slot";S.schemeStage=1');await send('Refuse — My
 assert.ok(run("S.transcript.some(e=>e.t.includes('put the kettle on'))"),'scheme refusal line lands');
 assert.equal(run('verify()'),true);
 
-await send('/donate');assert.ok(run("S.transcript.some(e=>e.t.includes('bc1q9eujwgks3r8sx2tscd68m9wsh7af2wkgry2w4n'))"),'donate shows the address');
+await send('/donate');assert.ok(run("S.transcript.some(e=>e.t.includes('bc1pf694qwsg6xlm8c0wd6q2uec48fyv3ejd7h3e4vtpkgdmjjqs3mds68x0lz'))"),'donate shows the address');
 
 
 {

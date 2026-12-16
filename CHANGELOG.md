@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.3.1 — Taproot
+
+- The real-world support address is now Jero's taproot (Phantom) wallet everywhere: `/donate`, the DONATE button, and the README Support section. The game itself is unchanged; sats remain fictional.
+
 ## 3.3.0 — Regula core
 
 - A real node identity: secp256k1 keypair generated in-browser,
