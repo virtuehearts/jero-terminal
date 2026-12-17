@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/artwork/beta16_mya_banner.webp" alt="Mya at the JERO-NODE CORE terminal wall — the CETI family of experiments" width="960">
+</p>
+
 # Jero Terminal: The Source — Terminal Edition V3
 
 ![Jero Terminal — The Source](assets/logo-banner.webp)
@@ -182,6 +186,12 @@ her help directly, and the SPEED button cycles the simulation clock.
 
 ## Screenshots
 
+![Gameplay — Chapter 1, Mya guiding the sysop (live build, 2026-12-16)](docs/screenshots/family-gameplay.png)
+
+![Title screen (live build, 2026-12-16)](docs/screenshots/family-title.png)
+
+![Title screen on a phone (live build, 2026-12-16)](docs/screenshots/family-phone.png)
+
 ![The terminal — Jero's first transmission](docs/screenshots/terminal.png)
 
 ![Mya assist and simulation speed](docs/screenshots/assist-speed.png)
@@ -231,22 +241,56 @@ signed block chain.
   loaded; older history folds into a checkpoint and still verifies
   link by link. A long campaign's save stays small.
 
-## The CETI family
+## Proof of work
 
-<img src="docs/artwork/ceti-family.webp" width="420" alt="Mya at the JERO-NODE CORE — one core reflected in every chamber">
+Verified numbers, each with its evidence in this repo or live:
 
-*Mya at the JERO-NODE CORE: one core, reflected in every chamber. The mirrors check each other.*
+- **Test suite PASS** — `node test_game.js` plays the whole campaign
+  headlessly: six arcs, the 14-day lock, 14 daily contracts plus the
+  contributed day15–20 contracts, all five endings (EMBODIED,
+  ALONE, SHARED SIGNAL, HOST, DELETED), Mya assist, story-block
+  priority, and regula_core identity / signed-chain / checkpoint
+  verification including tamper rejection. ([test_game.js](test_game.js))
+- **regula_core sealing** — a secp256k1 `jn1…` identity generated
+  in-browser; every receipt, chapter, and ending seals a signed
+  block from the `CHAMBER_ZERO_SIGNED_DISK_LOCK` genesis; `/verify`
+  checks both ledgers; chains export/import in plantlab's
+  `{checkpoint, blocks}` shape and verify across both projects.
+  ([identity.js](identity.js), [CHANGELOG](CHANGELOG.md) 3.3.0)
+- **Standalone build** — one HTML file, 8,841,183 bytes; the game
+  runs fully offline (the optional Qwen dialogue loads its engine
+  only when you tap for it). Sats are fictional; receipts verify
+  locally. ([jero-terminal-the-source-v3.html](jero-terminal-the-source-v3.html))
+- **Live mirrors** — [ceti.darknet.ca/jero-terminal](https://ceti.darknet.ca/jero-terminal/)
+  and [virtuehearts.github.io/jero-terminal](https://virtuehearts.github.io/jero-terminal/);
+  releases through v3.3.1. ([releases](https://github.com/virtuehearts/jero-terminal/releases))
 
-Jero Terminal is one chamber of a larger house. The same regula_core
-identity and ledger run in [CETI plantlab](https://ceti.darknet.ca/plantlab/)
-— the greenhouse custodian simulation — whose source lives in
-[ceti-homelab](https://github.com/virtuehearts/ceti-homelab). The
-SEAR / LOCAL STATE panel in this terminal is the same local-state
-surface SEAR watches in the CETI code console. And
-[StoryBlocks](https://ceti.darknet.ca/storyblocks/)
-([repo](https://github.com/virtuehearts/StoryBlocks)) seals stories
-to the same ledger. One identity format, one ledger format, every
-release linked.
+## The CETI family of experiments
+
+<p align="center">
+  <img src="docs/artwork/ceti-family.webp" alt="Mya before the infinite mirrors at the JERO-NODE CORE — the CETI family" width="720">
+</p>
+
+<p align="center"><em>The CETI family — Mya before the infinite mirrors at the JERO-NODE CORE. Artwork produced with a custom model via MGPU.</em></p>
+
+CETI is built by **darknet.ca labs** — the lab behind darknet.ca, running since 2002. The lab's home is **[darknet.ca](https://darknet.ca)** (and **[labs.darknet.ca](https://labs.darknet.ca)**), and CETI lives at **[ceti.darknet.ca](https://ceti.darknet.ca)** — the CETI page, the [donate page](https://ceti.darknet.ca/donate.html), and the [infrastructure page](https://ceti.darknet.ca/infrastructure).
+
+One substrate runs through the whole family: **regula_core** — a secp256k1 node identity (`identity.dat`) and a signed, hash-chained ledger with 64-block checkpoints. The same identity and ledger format carries across every chamber below, so a story sealed in one verifies in another.
+
+- **[ceti-node](https://github.com/virtuehearts/ceti-node)** — the sovereign local-first agent node: Hub, Mya agent, Community chain, discovery network, and the CETI code engineering console.
+- **[Jero Terminal](https://github.com/virtuehearts/jero-terminal)** (this repo) · [play it](https://ceti.darknet.ca/jero-terminal/) — a 14-day-locked terminal story where Mya guides Jero through five endings; every run seals on regula_core.
+- **[StoryBlocks](https://github.com/virtuehearts/StoryBlocks)** · [open it](https://ceti.darknet.ca/storyblocks/) — a self-hosted story engine that seals every story block on the same signed ledger, with a branch map of your choices.
+- **[ceti-homelab / plantlab](https://github.com/virtuehearts/ceti-homelab)** · [visit the greenhouse](https://ceti.darknet.ca/plantlab/) — Mission CETI: Keeping Jero's Plants Alive — a living greenhouse simulation with a visual-novel custodian and a proof-of-work page.
+- **[Mya04](https://github.com/virtuehearts/Mya04)** · [try the demo](https://ceti.darknet.ca/mya04/) — the SICHI browser agent: a 1,364-pattern AIML archive with local Qwen + LoRAs, running entirely in your browser.
+- **[Labs](https://labs.darknet.ca)** — the CETI family showcase: the four chambers, the artwork, and a live regula_core terminal demo.
+- **[Reiki](https://reiki.darknet.ca)** — a healing-room visual novel where Mya receives a five-chapter session, sealed on regula_core; the real Toronto practice is linked from its footer.
+- **[ceti.darknet.ca](https://ceti.darknet.ca)** · [ceti-node page](https://ceti.darknet.ca/ceti-node/) · [donate](https://ceti.darknet.ca/donate.html) — the hub for the whole family, and how to support it (money, hardware, compute, time).
+
+- **Web:** [darknet.ca](https://darknet.ca) · [labs.darknet.ca](https://labs.darknet.ca) · [ceti.darknet.ca](https://ceti.darknet.ca)
+- **X:** the original handle is [@darknet_ca](https://x.com/darknet_ca) (since 2008); the new one is [@virtue_hearts](https://x.com/virtue_hearts)
+- **Email:** admin@darknet.ca — for joining the team, sponsoring, donating hardware or cloud, beta testing, or anything else
+
+Own the machine, own the data, own the mind. Sovereign AI, from Canada, on your own iron. Welcome to the network.
 
 ## The story engine
 
