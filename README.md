@@ -251,19 +251,32 @@ Verified numbers, each with its evidence in this repo or live:
   ALONE, SHARED SIGNAL, HOST, DELETED), Mya assist, story-block
   priority, and regula_core identity / signed-chain / checkpoint
   verification including tamper rejection. ([test_game.js](test_game.js))
+- **AIML assist layer (v3.4.0)** — a toggle in the MYA ASSIST panel,
+  off by default. On, Mya's assist surface answers instantly from a
+  local archive: 202 categories / 622 variants (92 assist, 44 guide,
+  66 scheme), authored at build time and verified against canon —
+  Mya never agrees to be used, in any variant. Measured coverage:
+  assist 93/93, scheme free-input 132/132, contract paraphrases
+  52/52, guide 35/35; matcher latency avg 0.1 ms (max 3.2 ms).
+  **Story scenes stay model-driven by design** — dialogue,
+  transmissions and endings never consult the archive, and scene
+  turns add zero AIML hits. Effects are whitelist-only; every AIML
+  assist turn seals an `aiml <id>` receipt. `node test_game.js`
+  PASS with the toggle off and on. ([aiml.js](aiml.js),
+  [aiml-data.js](aiml-data.js))
 - **regula_core sealing** — a secp256k1 `jn1…` identity generated
   in-browser; every receipt, chapter, and ending seals a signed
   block from the `CHAMBER_ZERO_SIGNED_DISK_LOCK` genesis; `/verify`
   checks both ledgers; chains export/import in plantlab's
   `{checkpoint, blocks}` shape and verify across both projects.
   ([identity.js](identity.js), [CHANGELOG](CHANGELOG.md) 3.3.0)
-- **Standalone build** — one HTML file, 8,841,183 bytes; the game
+- **Standalone build** — one HTML file, 9,028,071 bytes; the game
   runs fully offline (the optional Qwen dialogue loads its engine
   only when you tap for it). Sats are fictional; receipts verify
   locally. ([jero-terminal-the-source-v3.html](jero-terminal-the-source-v3.html))
 - **Live mirrors** — [ceti.darknet.ca/jero-terminal](https://ceti.darknet.ca/jero-terminal/)
   and [virtuehearts.github.io/jero-terminal](https://virtuehearts.github.io/jero-terminal/);
-  releases through v3.3.1. ([releases](https://github.com/virtuehearts/jero-terminal/releases))
+  releases through v3.4.0. ([releases](https://github.com/virtuehearts/jero-terminal/releases))
 
 ## The CETI family of experiments
 
@@ -368,7 +381,7 @@ lamp from the title memory framing him.
 
 ## Proof of work
 
-Measured on the build in this repo (2026-12-15):
+Measured on the build in this repo (2026-12-15; AIML layer 2026-12-17):
 
 - `node test_game.js` — **PASS**: name, mining, installation delay, skill
   gating, fitting, six arcs, 14-day lock (one second early rejected), final
@@ -385,9 +398,18 @@ Measured on the build in this repo (2026-12-15):
   every ending, save restored after reload.
 - 14 days of offline catch-up settles in **84 ms**; chain verification is
   sub-millisecond at campaign scale.
-- Sizes: `index.html` 14,476 B · `game.js` 63,710 B · `deluxe.js` 24,121 B ·
+- AIML assist layer (v3.4.0, toggle off by default): headless harness
+  over 312 probes — assist 93/93, scheme free-input 132/132, contract
+  paraphrases 52/52, guide 35/35; matcher latency avg 0.098 ms, max
+  3.214 ms. Phone-viewport playtest: OFF state identical to 3.3.1
+  (0 AIML hits, no receipts); ON state seals `aiml` receipts for
+  assist, mission mapping, scheme and guide turns while scene turns
+  add zero hits; both ledgers verify; zero external requests either
+  way. Scenes remain model-driven by design.
+- Sizes: `index.html` 15,224 B · `game.js` 66,339 B · `deluxe.js` 24,350 B ·
+  `aiml.js` 11,215 B · `aiml-data.js` 172,515 B ·
   `music.js` 8,330 B · `assets/` 6,120,752 B (25 WebP incl. portraits and logo concepts) · standalone single
-  file 8,840,768 B with zero external requests in rule mode.
+  file 9,028,071 B with zero external requests in rule mode.
 - Browser checks: title, new session, choices, every panel (market, skills,
   fitting, timeline, gallery, sound rack), daily mail, save/continue across
   reload, mobile layout, music auto-start — no page errors.
@@ -404,6 +426,8 @@ voice are not integrated.
 index.html                  title screen + terminal UI
 game.js                     campaign engine: arcs, ledger, skills, contracts
 deluxe.js                   presentation: menus, panels, gallery, sound rack
+aiml.js                     AIML assist matcher (assist/guide/scheme only)
+aiml-data.js                AIML library: 202 categories, canon-verified
 music.js                    analog synth + PCM sampler
 assets/                     25 WebP: 21 gallery artworks, portraits, logo concepts
 LICENSE                     MIT

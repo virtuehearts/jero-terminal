@@ -9,6 +9,8 @@ pre='<script>const EMBED_ASSETS='+json.dumps(assets,separators=(',',':'))+';docu
 s=s.replace('<script src="music.js"></script>',pre+'<script>'+p.joinpath('music.js').read_text()+'</script>')
 s=s.replace('<script src="identity.js"></script>','<script>'+p.joinpath('identity.js').read_text()+'</script>')
 s=s.replace('<script src="game.js"></script>','<script>'+p.joinpath('game.js').read_text()+'</script>')
+s=s.replace('<script src="aiml-data.js"></script>','<script>'+p.joinpath('aiml-data.js').read_text()+'</script>')
+s=s.replace('<script src="aiml.js"></script>','<script>'+p.joinpath('aiml.js').read_text()+'</script>')
 d=p.joinpath('deluxe.js').read_text().replace("'assets/'+asset+'.webp'","EMBED_ASSETS[asset]")
 s=s.replace('<script src="deluxe.js"></script>','<script>'+d+'</script>')
 Path('jero-terminal-the-source-v3.html').write_text(s)

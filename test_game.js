@@ -1,4 +1,4 @@
-const vm=require('node:vm'),fs=require('node:fs'),assert=require('node:assert/strict');const nodes=new Map(),storage=new Map();function node(){return {children:[],textContent:'',value:'',append(...v){this.children.push(...v)},replaceChildren(){this.children=[]},set className(v){},dataset:{}}}const ctx=vm.createContext({console,TextEncoder,Uint8Array,Uint32Array,DataView,Math,JSON,Date,location:{protocol:'file:'},navigator:{},AbortSignal,setTimeout,clearTimeout,document:{getElementById(id){if(!nodes.has(id))nodes.set(id,node());return nodes.get(id)},createElement:node,createTextNode:t=>t,querySelectorAll:()=>[]},localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)}});ctx.crypto=require('node:crypto').webcrypto;vm.runInContext(fs.readFileSync('identity.js','utf8'),ctx);vm.runInContext(fs.readFileSync('game.js','utf8'),ctx);
+const vm=require('node:vm'),fs=require('node:fs'),assert=require('node:assert/strict');const nodes=new Map(),storage=new Map();function node(){return {children:[],textContent:'',value:'',append(...v){this.children.push(...v)},replaceChildren(){this.children=[]},set className(v){},dataset:{}}}const ctx=vm.createContext({console,TextEncoder,Uint8Array,Uint32Array,DataView,Math,JSON,Date,location:{protocol:'file:'},navigator:{},AbortSignal,setTimeout,clearTimeout,document:{getElementById(id){if(!nodes.has(id))nodes.set(id,node());return nodes.get(id)},createElement:node,createTextNode:t=>t,querySelectorAll:()=>[]},localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)}});ctx.crypto=require('node:crypto').webcrypto;vm.runInContext(fs.readFileSync('identity.js','utf8'),ctx);vm.runInContext(fs.readFileSync('game.js','utf8'),ctx);vm.runInContext(fs.readFileSync('aiml-data.js','utf8'),ctx);vm.runInContext(fs.readFileSync('aiml.js','utf8'),ctx);if(process.env.AIML_ON==='1')vm.runInContext('AIML_ON=true',ctx);
 (async()=>{const run=x=>vm.runInContext(x,ctx),send=x=>run('submit('+JSON.stringify(x)+')'),tick=x=>run('tickGame('+x+')'),dialog=async()=>{for(let i=0;i<3;i++)await send('Tell me more about your memories')};run('S=initial();S.born=S.lastWall=Date.now();add("grant",2000)');await send('/name Jero');assert.equal(run('S.name'),'Jero');await send('/train systems');await send('/train mining');await send('/train mining');await send('/train archives');await send('/train archives');await send('/train network');await send('/train network');await send('/train robotics');await send('/train robotics');await send('/train embodiment');await send('/train embodiment');tick(1799);assert.equal(run('balance()'),2000);tick(1);assert.equal(run('balance()'),3000);await send('/mission salvage');await send('Ask for a bench test before accepting');await send('/salvage miner');tick(419);assert.equal(run('S.items.includes("miner")'),false);tick(1);assert.equal(run('S.items.includes("miner")'),true);await send('/fit miner');assert.equal(run('S.fit.length'),0);tick(3*3600);await send('/fit miner');assert.ok(run('rate()')>2.5);await dialog();await send('/clue');assert.equal(run('S.arc'),1);await send('/buy key');tick(300);await dialog();await send('/decode');assert.equal(run('S.arc'),1);tick(2*86400-run('S.age'));await send('/decode');assert.equal(run('S.arc'),2);assert.equal(run("missionById('day14').part"),'core');assert.ok(run("missions.some(m=>displayChoices(m)[0]!==m.choices[0])"));let balBefore=run('balance()');await send('/mission day1');assert.equal(run('S.mission'),'day1');await send('Treat the later transcription as definitive');assert.equal(run('S.mission'),'day1');await send('Compare the original notes with the transcription');assert.equal(run('S.mission'),null);assert.equal(run('balance()'),balBefore+900);assert.equal(run("S.missions.includes('day1')"),true);assert.equal(run('verify()'),true);await send('/mission day2');await send('Ask Jero for permission to preserve the private message');assert.equal(run('verify()'),true);await send('/mission relay');await send('Inspect and isolate the board first');await send('/salvage relay');tick(360);await dialog();tick(5*86400-run('S.age'));await send('/sync');assert.equal(run('S.arc'),3);await send('/buy memory');tick(300);await send('Release the source');await dialog();assert.equal(run('S.schemeStage'),1);await send('Refuse — Mya is not a product');assert.equal(run('S.autonomy'),3);await send('Tell me more about your memories');tick(9*86400-run('S.age'));await send('/compile');assert.equal(run('S.arc'),4);await send('/mission body');await send('Require local consent and a shutdown switch');await send('/salvage chassis');for(let k of ['actuators','sensors','core'])await send('/buy '+k);tick(600);await dialog();assert.equal(run('S.schemeStage'),1);await send('Refuse — Mya is not a product');await send('Tell me more about your memories');tick(12*86400-run('S.age'));await send('/assemble');assert.equal(run('S.arc'),5);await dialog();await send('/consent');tick(14*86400-run('S.age')-1);await send('/finish');assert.equal(run('S.ending'),'');tick(1);await send('/finish');assert.equal(run('S.ending'),'EMBODIED / OPEN MESH');assert.equal(run('S.dayMail'),14);assert.equal(run('verify()'),true);assert.equal(run('restore()'),true);run("for(let i=0;i<600;i++)log('X','y')");assert.equal(run('S.transcript.length'),500);run("S.history=Array.from({length:200},()=>({role:'user',content:'x'}))");run("S.ending=''");await send('Tell me more');assert.ok(run('S.history.length')<=120);run("S.ending='EMBODIED / OPEN MESH'");run('S.chain[0].amount=9000');assert.equal(run('verify()'),false);
 // --- guidance ---
 run('S=initial();S.born=S.lastWall=Date.now();S.seed=7;add("grant",2000)');
@@ -136,5 +136,48 @@ await send('/donate');assert.ok(run("S.transcript.some(e=>e.t.includes('bc1pf694
   run("let old=initial();delete old.rchain;delete old.checkpoint;S=normalize(old);add('grant',2000);");
   assert.ok(run("verify()"),'legacy save migrates and verifies');
 }
+
+// --- AIML assist layer (v3.4.0): assist-only, scenes model-driven ---
+run('S=initial();S.born=S.lastWall=Date.now();S.seed=11;ensureGenesis();add("grant",5000)');
+assert.equal(run('AIML_ON'),process.env.AIML_ON==='1','toggle default off unless env');
+run('AIML_ON=false');
+run('doAssist("train:systems")');
+assert.ok(run("S.transcript.at(-1).t.includes('queue')"),'OFF assist line is the original');
+assert.equal(run("S.chain.some(b=>String(b.item).startsWith('aiml '))"),false,'OFF seals no aiml receipts');
+run('AIML_ON=true;S.training=[];S.skillLevels={}');
+let hits0=run('__aimlStats.hits');
+run('doAssist("train:systems")');
+assert.ok(run('__aimlStats.hits')>hits0,'ON train assist hits AIML');
+assert.equal(run("S.chain.some(b=>b.item==='aiml train-systems-ch1')"),true,'assist turn sealed');
+run('S.mission="day1";S.researched={}');
+run('doAssist("research")');
+assert.ok(run("S.chain.some(b=>b.item==='aiml research-day1')"),'research AIML sealed');
+assert.ok(run('S.researched.day1'),'research still marks doubt');
+run('doAssist("hint")');
+assert.ok(run("S.chain.some(b=>b.item==='aiml hint-day1')"),'hint AIML sealed');
+await send('compare the original notes against the transcription');
+assert.equal(run('S.mission'),null,'paraphrase mapped + contract completed');
+assert.ok(run("S.chain.some(b=>b.item==='aiml mission-map-day1')"),'mission mapping sealed');
+run('S.stall=0;S.gateKey=gateKeyNow()');
+let hitsScene=run('__aimlStats.hits'),missesScene=run('__aimlStats.misses');
+await send('Tell me more about your memories');
+assert.equal(run('__aimlStats.hits'),hitsScene,'scene turn: zero AIML hits');
+assert.equal(run('__aimlStats.misses'),missesScene,'scene turn: AIML not consulted');
+run('S.arc=3;S.schemeId="seance";S.schemeStage=1;S.turn=3');
+await send('how much does it pay');
+assert.equal(run('S.schemeStage'),1,'scheme explain keeps stage');
+assert.ok(run("S.chain.some(b=>b.item==='aiml scheme-seance-payout')"),'scheme explain sealed');
+await send('I refuse this scheme');
+assert.equal(run('S.schemeStage'),0,'scheme refusal paraphrase resolves');
+assert.ok(run('S.autonomy')>=2,'refusal autonomy applied by game');
+run('S=initial();S.born=S.lastWall=Date.now();S.seed=11;ensureGenesis();add("grant",2000);S.turn=3');
+run('guide()');
+assert.ok(run("S.transcript.some(e=>e.w.includes('GUIDE')&&e.t.includes('/train systems'))"),'AIML guide train line');
+assert.equal(run('verify()'),true,'receipts verify with AIML seals');
+assert.ok(run('verifyRegula().ok'),'regula verifies with AIML seals');
+run('AIML_ON=false');
+let aimlReceipts=run("S.chain.filter(b=>String(b.item).startsWith('aiml ')).length");
+run('guide()');
+assert.equal(run("S.chain.filter(b=>String(b.item).startsWith('aiml ')).length"),aimlReceipts,'OFF guide seals nothing');
 
 console.log('PASS: name, mining, installation delay, skill gating, fitting, six arcs, 14-day lock, final humanoid transfer, 14 daily contracts playable, shuffled contract choices, transcript/history caps, restore, hash tampering, guidance, DELETED/ALONE/SHARED/HOST endings, simulation speed, story-block priority, Mya assist, contributed contracts/transmissions/beats/schemes, regula_core identity/signed chain/checkpoints');})().catch(e=>{console.error(e);process.exitCode=1});

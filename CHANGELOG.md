@@ -1,5 +1,30 @@
 # Changelog
 
+## 3.4.0 — Instant Mya
+
+- **AIML assist layer** (MYA ASSIST panel toggle, off by default):
+  Mya's assist surface answers instantly from a local archive —
+  state-conditioned assist lines for ordering gate hardware, queueing
+  training, fitting modules and researching contracts, plus a new
+  **hint** and **check-in**, scheme advice, scheme free-input
+  interpretation, contract paraphrase mapping, and guide lines.
+  202 categories / 622 variants, authored at build time
+  (Nvidia / AMD / OpenRouter free) and verified against canon: Mya
+  never agrees to be used, in any variant.
+- **Scenes stay model-driven by design.** Dialogue, transmissions and
+  endings never consult the archive; the local Qwen (or scripted
+  fallback) still voices the story. With the toggle off, behavior is
+  identical to 3.3.1.
+- AIML effects are whitelist-only (bounded trust/autonomy/exploit
+  deltas, once per category): the layer cannot buy, install, open a
+  gate, grant consent, or end the game. Scheme resolutions still run
+  through the game's own state machine. Every AIML assist turn seals
+  an `aiml <id>` receipt into the regula_core chain.
+- Measured: assist coverage 93/93, scheme free-input 132/132,
+  contract paraphrases 52/52, guide 35/35; matcher latency
+  avg 0.1 ms, max 3.2 ms. `test_game.js` PASS with the toggle off and on; scene turns
+  add zero AIML hits.
+
 ## 3.3.1 — Taproot
 
 - The real-world support address is now Jero's taproot (Phantom) wallet everywhere: `/donate`, the DONATE button, and the README Support section. The game itself is unchanged; sats remain fictional.
