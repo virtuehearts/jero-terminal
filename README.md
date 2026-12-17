@@ -288,7 +288,7 @@ Verified numbers, each with its evidence in this repo or live:
 
 CETI is built by **darknet.ca labs** — the lab behind darknet.ca, running since 2002. The lab's home is **[darknet.ca](https://darknet.ca)** (and **[labs.darknet.ca](https://labs.darknet.ca)**), and CETI lives at **[ceti.darknet.ca](https://ceti.darknet.ca)** — the CETI page, the [donate page](https://ceti.darknet.ca/donate.html), and the [infrastructure page](https://ceti.darknet.ca/infrastructure).
 
-One substrate runs through the whole family: **regula_core** — a secp256k1 node identity (`identity.dat`) and a signed, hash-chained ledger with 64-block checkpoints. The same identity and ledger format carries across every chamber below, so a story sealed in one verifies in another.
+One substrate runs through the whole family: **regula_core** — a secp256k1 node identity (`identity.dat`, the data cassette) and a signed, hash-chained ledger with 64-block checkpoints. One cassette loads in every chamber — JSON, raw or hex — and every chamber derives both names for the key (jn1/CETI and node-/NODE) plus the same Bitcoin address (proven 2026-12-17, 30 cross-chamber checks). The same identity and ledger format carries across every chamber below, so a story sealed in one verifies in another.
 
 - **[ceti-node](https://github.com/virtuehearts/ceti-node)** — the sovereign local-first agent node: Hub, Mya agent, Community chain, discovery network, and the CETI code engineering console.
 - **[Jero Terminal](https://github.com/virtuehearts/jero-terminal)** (this repo) · [play it](https://ceti.darknet.ca/jero-terminal/) — a 14-day-locked terminal story where Mya guides Jero through five endings; every run seals on regula_core.

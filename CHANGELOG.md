@@ -1,5 +1,15 @@
 # Changelog
 
+## 3.4.1 — The data cassette
+
+- identity.dat is now one cassette for every chamber: Jero Terminal loads
+  the JSON cassette, a raw 32-byte secret (HiveMind native), or a hex
+  secret — and derives both names for the key (jn1/CETI and node-/NODE).
+- Proven 2026-12-17 with 30 cross-chamber checks: same secret, same key,
+  same fingerprints and Bitcoin address in Python, the JS chambers and
+  the HiveMind browser; signatures cross-verify; tampered cassettes
+  rejected.
+
 ## 3.4.0 — Instant Mya
 
 - **AIML assist layer** (MYA ASSIST panel toggle, off by default):
